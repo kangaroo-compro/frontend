@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { PasswordInput } from '@/components/password-input'
 import { Label } from '@/components/ui/label'
 import { signOutEverywhere } from '@/features/auth/session'
 import { errorMessage } from '@/lib/api'
@@ -37,9 +37,8 @@ export function PasswordSection() {
     return (
       <div className="flex flex-col gap-2">
         <Label htmlFor={id}>{label}</Label>
-        <Input
+        <PasswordInput
           id={id}
-          type="password"
           required
           maxLength={MAX_LENGTH}
           autoComplete={autoComplete}

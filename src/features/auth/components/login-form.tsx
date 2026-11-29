@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { LoaderCircle, Lock, Mail } from 'lucide-react'
+import { PasswordInput } from '@/components/password-input'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -79,9 +80,8 @@ export function LoginForm() {
           </Label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" aria-hidden />
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
               autoComplete="current-password"
               required
               placeholder="••••••••"

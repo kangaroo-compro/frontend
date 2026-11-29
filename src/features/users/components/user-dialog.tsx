@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
+import { PasswordInput } from '@/components/password-input'
 import { Label } from '@/components/ui/label'
 import {
   Select,
@@ -118,9 +119,8 @@ export function UserDialog({ user, onClose }: Props) {
             <Label htmlFor="user-password">
               {isEdit ? 'Password (leave blank to keep current)' : 'Password'}
             </Label>
-            <Input
+            <PasswordInput
               id="user-password"
-              type="password"
               required={!isEdit}
               minLength={12}
               value={password}
