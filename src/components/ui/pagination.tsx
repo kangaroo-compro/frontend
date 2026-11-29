@@ -49,7 +49,8 @@ function PaginationLink({
       asChild
       variant={isActive ? "outline" : "ghost"}
       size={size}
-      className={cn(className)}
+      // At least square, wider when the page number needs it.
+      className={cn("w-auto min-w-8 px-2", className)}
     >
       <a
         aria-current={isActive ? "page" : undefined}
@@ -61,38 +62,18 @@ function PaginationLink({
   )
 }
 
-function PaginationPrevious({
-  className,
-  text = "Previous",
-  ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+function PaginationPrevious(props: React.ComponentProps<typeof PaginationLink>) {
   return (
-    <PaginationLink
-      aria-label="Go to previous page"
-      size="default"
-      className={cn("pl-1.5!", className)}
-      {...props}
-    >
-      <ChevronLeftIcon data-icon="inline-start" />
-      <span className="hidden sm:block">{text}</span>
+    <PaginationLink aria-label="Go to previous page" {...props}>
+      <ChevronLeftIcon />
     </PaginationLink>
   )
 }
 
-function PaginationNext({
-  className,
-  text = "Next",
-  ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+function PaginationNext(props: React.ComponentProps<typeof PaginationLink>) {
   return (
-    <PaginationLink
-      aria-label="Go to next page"
-      size="default"
-      className={cn("pr-1.5!", className)}
-      {...props}
-    >
-      <span className="hidden sm:block">{text}</span>
-      <ChevronRightIcon data-icon="inline-end" />
+    <PaginationLink aria-label="Go to next page" {...props}>
+      <ChevronRightIcon />
     </PaginationLink>
   )
 }
