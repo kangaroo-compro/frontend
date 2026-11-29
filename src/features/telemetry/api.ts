@@ -63,6 +63,20 @@ export async function telemetryRange(
   return { rows: data.data, meta: data.meta }
 }
 
+/** Like telemetryRange over several devices merged, newest first; the paging and total cover all of them. */
+export async function telemetryRangeMany(
+  deviceIds: string[],
+  from: Date,
+  to: Date,
+  limit: number,
+  offset: number,
+): Promise<{ rows: TelemetryRow[]; meta: PageMeta }> {
+  const { data } = await api.get<Envelope<TelemetryRow[]> & { meta: PageMeta }>('/telemetry', {
+    params: { device_ids: deviceIds.join(','), from: from.toISOString(), to: to.toISOString(), limit, offset },
+  })
+  return { rows: data.data, meta: data.meta }
+}
+
 /** All stored rows in [from, to] for export, oldest first. */
 export async function exportTelemetry(
   deviceId: string,

@@ -8,7 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { condition } from '@/features/machines/condition'
 import { ConditionBadge, MachineStatusBadge } from '@/features/machines/components/status-badges'
 import type { Machine } from '@/features/machines/types'
-import { parseReadings, telemetryRange, telemetrySummary } from '@/features/telemetry/api'
+import { parseReadings, telemetryRange, telemetryRangeMany, telemetrySummary } from '@/features/telemetry/api'
 import type { TelemetryRow, TelemetrySummary } from '@/features/telemetry/types'
 import { useDebouncedValue } from '@/hooks/use-debounced-value'
 import { usePageSize } from '@/hooks/use-page-size'
@@ -66,22 +66,13 @@ async function loadPreview(
     }
   }
 
-  // Multiple machines: query range for each, sort combined rows newest first, and take page slice
-  const pages = await Promise.all(
-    machines.map(async (machine) => ({
-      machine,
-      page: await telemetryRange(machine.device_id, from, to, pageSize, offset),
-    })),
-  )
-  const rows = pages
-    .flatMap(({ machine, page: p }) => p.rows.map((row) => ({ machine, row })))
-    .sort((a, b) => Date.parse(b.row.recorded_at) - Date.parse(a.row.recorded_at))
-    .slice(0, pageSize)
-  const total = pages.reduce((sum, p) => sum + p.page.meta.total, 0)
+  // Multiple machines: the Manager merges them, so the offset runs over the combined rows.
+  const byDevice = new Map(machines.map((m) => [m.device_id, m]))
+  const merged = await telemetryRangeMany([...byDevice.keys()], from, to, pageSize, offset)
   return {
     kind: 'readings',
-    rows,
-    meta: { limit: pageSize, offset, total },
+    rows: merged.rows.map((row) => ({ machine: byDevice.get(row.device_id)!, row })),
+    meta: merged.meta,
   }
 }
 
