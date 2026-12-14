@@ -55,7 +55,7 @@ export function HistoryTable({
       ? [{ key: 'pressure', header: 'Pressure', cell: (r: TelemetryRow) => formatReading(parseReadings(r.payload).pressure, 'mbar') }]
       : []),
     ...(params.runningHours
-      ? [{ key: 'hours', header: 'Running hours', cell: (r: TelemetryRow) => formatReading(parseReadings(r.payload).runningHours, 'h', 0) }]
+      ? [{ key: 'hours', header: 'Running hours', cell: (r: TelemetryRow) => formatReading(parseReadings(r.payload).runningHours, 'h', 2) }]
       : []),
     {
       key: 'condition',

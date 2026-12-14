@@ -247,7 +247,7 @@ function MachineDashboard({ machine, machines, onSelect }: Props) {
           <MetricCard
             icon={<Clock className="size-4" />}
             label="Running hours"
-            value={formatReading(last?.runningHours, 'h', 0)}
+            value={formatReading(last?.runningHours, 'h', 2)}
           />
         </div>
 

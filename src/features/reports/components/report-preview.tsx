@@ -97,7 +97,7 @@ const readingColumns: Column<{ machine: Machine; row: TelemetryRow }>[] = [
   { key: 'status', header: 'Status', cell: (r) => <MachineStatusBadge status={parseReadings(r.row.payload).status} /> },
   { key: 'temp', header: 'Temperature', cell: (r) => formatReading(parseReadings(r.row.payload).temperature) },
   { key: 'pressure', header: 'Pressure', cell: (r) => formatReading(parseReadings(r.row.payload).pressure) },
-  { key: 'hours', header: 'Running hours', cell: (r) => formatReading(parseReadings(r.row.payload).runningHours, '', 0) },
+  { key: 'hours', header: 'Running hours', cell: (r) => formatReading(parseReadings(r.row.payload).runningHours, '', 2) },
   {
     key: 'condition',
     header: 'Condition',
