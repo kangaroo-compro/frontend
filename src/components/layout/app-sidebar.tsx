@@ -65,12 +65,14 @@ const settingsItems = [
 
 export function AppSidebar() {
   const location = useLocation()
+  const canReadDashboard = useCan(PERMISSIONS.dashboard)
   const canReadRoles = useCan(PERMISSIONS.roleRead)
   const canReadReports = useCan(PERMISSIONS.report)
   const canReadHistory = useCan(PERMISSIONS.history)
   const canReadUsers = useCan(PERMISSIONS.userRead)
   const canReadMachines = useCan(PERMISSIONS.machineRead)
   const visibleMonitoring = monitoringItems.filter((item) => {
+    if (item.url === '/dashboard') return canReadDashboard
     if (item.url === '/report') return canReadReports
     if (item.url === '/history') return canReadHistory
     return true
@@ -107,6 +109,8 @@ export function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent className="px-2 py-4 group-data-[collapsible=icon]:px-0">
+        {/* A group with no item the user may open is left out, label included. */}
+        {visibleMonitoring.length > 0 && (
         <SidebarGroup>
           <SidebarGroupLabel className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
             Monitoring
@@ -137,7 +141,9 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        )}
 
+        {visibleSettings.length > 0 && (
         <SidebarGroup className="mt-4">
           <SidebarGroupLabel className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
             Settings
@@ -165,6 +171,7 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        )}
       </SidebarContent>
 
       {/* Only holds the expand trigger of the collapsed sidebar; sign out lives in the user menu. */}

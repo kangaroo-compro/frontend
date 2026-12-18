@@ -87,7 +87,9 @@ function statusSince(samples: CompressorSample[]): number | undefined {
 export function DashboardPage() {
   const { machineId } = useParams()
   const navigate = useNavigate()
-  const canRead = useCan(PERMISSIONS.machineRead)
+  const canViewDashboard = useCan(PERMISSIONS.dashboard)
+  const canReadMachines = useCan(PERMISSIONS.machineRead)
+  const canRead = canViewDashboard && canReadMachines
   const canCreate = useCan(PERMISSIONS.machineCreate)
   const [lastPicked] = useState(readLastMachine)
 
